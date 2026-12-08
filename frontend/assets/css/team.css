@@ -1,14 +1,24 @@
-/* Halaman profil tim. Memakai token warna dari style.css. */
-.team-body { background: var(--bg); }
-.team-wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+/* Halaman profil tim. Memakai token warna dari style.css.
+   Jarak memakai skala 8px: 8 / 16 / 24 / 32 / 48 / 64. */
+.team-body {
+  --gutter: 24px;       /* padding samping kontainer */
+  --section-gap: 64px;  /* jarak antarbagian */
+  --card-gap: 24px;     /* jarak antarkartu */
+  background: var(--bg);
+  min-height: 100vh; display: flex; flex-direction: column;
+}
+.team-body main { flex: 1; }
+.team-wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 var(--gutter); }
 
+/* ---------- Navigasi ---------- */
 .team-nav { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
 .team-nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
 .team-nav-inner nav { display: flex; gap: 8px; }
 .team-nav .brand { text-decoration: none; }
 
+/* ---------- Hero ---------- */
 .team-hero {
-  padding: 72px 0 56px;
+  padding: 64px 0 48px;
   background:
     radial-gradient(600px 240px at 85% 0%, rgba(245, 158, 11, .14), transparent 70%),
     radial-gradient(700px 300px at 10% 0%, rgba(37, 99, 235, .12), transparent 70%),
@@ -16,17 +26,19 @@
 }
 .team-chip {
   display: inline-block; padding: 4px 12px; border-radius: 999px;
-  background: var(--primary-soft); color: var(--primary);
+  background: var(--primary-soft); color: var(--primary); border: 1px solid #bfdbfe;
   font-weight: 600; font-size: 12px; letter-spacing: .3px;
 }
-.team-hero h1 { font-size: 44px; line-height: 1.15; font-weight: 700; margin: 16px 0 16px; letter-spacing: -.5px; }
-.team-hero p { max-width: 600px; color: var(--muted); font-size: 16px; margin: 0; }
+.team-hero h1 { font-size: 44px; line-height: 1.15; font-weight: 700; margin: 16px 0; letter-spacing: -.5px; }
+.team-hero p { max-width: 600px; color: var(--muted); font-size: 16px; line-height: 1.6; margin: 0; }
 
-.team-section-title { font-size: 22px; font-weight: 600; margin: 8px 0 24px; }
+/* ---------- Bagian ---------- */
+.team-section-title { font-size: 22px; font-weight: 600; line-height: 1.3; margin: 0 0 24px; }
+.team-members, .team-about { margin-bottom: var(--section-gap); }
 
-.team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-bottom: 64px; align-items: stretch; }
+.team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--card-gap); align-items: stretch; }
 
-/* Kartu: tinggi sama untuk semua, konten di dalam rata atas, meta menempel di bawah. */
+/* ---------- Kartu anggota: tinggi sama, meta menempel di bawah ---------- */
 .team-card {
   display: flex; flex-direction: column;
   background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
@@ -38,7 +50,7 @@
   box-shadow: 0 12px 28px rgba(15, 23, 42, .10);
 }
 .team-banner {
-  height: 84px;
+  height: 80px;
   background:
     radial-gradient(120px 80px at 90% 0%, rgba(255, 255, 255, .45), transparent 70%),
     color-mix(in srgb, var(--accent) 16%, #fff);
@@ -52,28 +64,27 @@
   background: var(--accent); color: #fff; font-family: var(--font-head); font-weight: 600; font-size: 30px;
   border: 4px solid var(--surface); box-shadow: 0 2px 8px rgba(15, 23, 42, .15);
 }
-
 .team-name {
-  font-size: 18px; font-weight: 600; line-height: 1.35; margin-top: 14px;
-  min-height: 2.7em; display: flex; align-items: center; justify-content: center; /* sejajarkan kartu bernama 1 vs 2 baris */
+  font-size: 18px; font-weight: 600; line-height: 1.35; margin: 16px 0 0;
+  min-height: 2.7em; display: flex; align-items: center; justify-content: center; /* nama 1 vs 2 baris tetap sejajar */
   text-wrap: balance;
 }
-.team-role { margin: 2px 0 0; font-size: 13px; font-weight: 600; color: var(--text); }
+.team-role { margin: 4px 0 0; font-size: 13px; font-weight: 600; color: var(--text); }
 .team-nim {
-  margin: 10px 0 0; padding: 4px 12px; border-radius: 999px;
+  margin: 8px 0 0; padding: 4px 12px; border-radius: 999px;
   background: color-mix(in srgb, var(--accent) 12%, #fff);
   color: var(--text); font-weight: 600; font-size: 13px; font-variant-numeric: tabular-nums; letter-spacing: .2px;
 }
 .team-nim span { color: var(--muted); font-weight: 500; margin-right: 4px; }
-.team-bio { color: var(--muted); font-size: 13px; margin: 14px 0 0; }
+.team-bio { color: var(--muted); font-size: 13px; line-height: 1.6; margin: 16px 0 0; }
+.team-spacer { flex: 1; min-height: 24px; }
 
-.team-meta {
-  width: 100%; margin: auto 0 0; padding-top: 20px;
-  display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-}
-.team-meta div { background: var(--bg); border-radius: var(--radius); padding: 10px 12px; text-align: left; }
-.team-meta dt { color: var(--muted); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .4px; }
-.team-meta dd { margin: 2px 0 0; font-weight: 600; font-size: 13px; }
+/* Prodi dan Kelas: daftar satu kolom, tidak pernah patah baris */
+.team-meta { width: 100%; margin: 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); overflow: hidden; }
+.team-meta div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 10px 16px; }
+.team-meta div + div { border-top: 1px solid var(--border); }
+.team-meta dt { color: var(--muted); font-size: 13px; }
+.team-meta dd { margin: 0; font-weight: 600; font-size: 13px; text-align: right; }
 
 .team-links { width: 100%; display: flex; justify-content: center; gap: 8px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); flex-wrap: wrap; }
 .team-link {
@@ -83,22 +94,26 @@
 .team-link:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, #fff); text-decoration: none; }
 .team-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-.team-about { margin-bottom: 72px; }
-.team-about-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+/* ---------- Tentang proyek ---------- */
+.team-about-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--card-gap); }
 .team-about h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
-.team-about p { margin: 0; color: var(--muted); }
+.team-about p { margin: 0; color: var(--muted); line-height: 1.6; }
 
+/* ---------- Footer ---------- */
 .team-footer { border-top: 1px solid var(--border); background: var(--surface); padding: 24px 0; text-align: center; color: var(--muted); font-size: 13px; }
 .team-footer p { margin: 0; }
 
+/* ---------- Responsif ---------- */
 @media (max-width: 860px) {
+  .team-body { --gutter: 16px; --section-gap: 48px; --card-gap: 16px; }
   .team-grid, .team-about-grid { grid-template-columns: 1fr; }
-  .team-hero { padding: 48px 0 40px; }
+  .team-hero { padding: 40px 0 32px; }
   .team-hero h1 { font-size: 32px; }
+  .team-hero h1 br { display: none; }
   .team-card { max-width: 440px; width: 100%; margin: 0 auto; }
   .team-name { min-height: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .team-card { transition: none; }
+  .team-card, .team-link { transition: none; }
   .team-card:hover { transform: none; }
 }

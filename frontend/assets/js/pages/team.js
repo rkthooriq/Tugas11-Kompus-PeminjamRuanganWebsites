@@ -77,6 +77,7 @@ function card(m) {
         ${m.role ? `<p class="team-role">${esc(m.role)}</p>` : ""}
         <p class="team-nim"><span>NIM</span> ${esc(m.nim)}</p>
         ${m.bio ? `<p class="team-bio">${esc(m.bio)}</p>` : ""}
+        <div class="team-spacer"></div>
         <dl class="team-meta">
           <div><dt>Program Studi</dt><dd>${esc(PRODI)}</dd></div>
           <div><dt>Kelas</dt><dd>${esc(KELAS)}</dd></div>
