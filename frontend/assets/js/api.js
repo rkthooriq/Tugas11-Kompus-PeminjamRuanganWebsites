@@ -92,6 +92,11 @@ async function api(path, { method = "GET", body, params, auth = true } = {}) {
     location.replace("login.html?expired=1&next=" + next);
     throw new ApiError((data && data.message) || "Sesi berakhir.", 401);
   }
+  // Back-end Flask selalu membalas JSON. Balasan bukan JSON (mis. halaman 404 dari
+  // hosting statis seperti Vercel) berarti server API memang tidak tersedia.
+  if (!res.ok && data === null && (res.status === 404 || res.status === 405 || res.status >= 500)) {
+    throw new ApiError("Server belum tersedia pada versi demo ini. Halaman ini hanya menampilkan front-end.", res.status);
+  }
   if (!res.ok) {
     throw new ApiError((data && data.message) || `Permintaan gagal (HTTP ${res.status}).`, res.status, data && data.errors);
   }
